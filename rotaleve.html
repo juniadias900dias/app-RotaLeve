@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RotaLeve — Planejador de Viagens</title>
+  <link rel="stylesheet" href="rotaleve.css">
+</head>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#2563eb">
+<body>
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <div class="marca">
+        <span class="badge-marca">PLANEJADOR INTELIGENTE</span>
+        <h1>RotaLeve</h1>
+        <p>Organize seu destino, roteiro, mala e orçamento em um só lugar.</p>
+      </div>
+
+      <div class="painel-destino">
+        <label for="input-destino">Destino atual</label>
+        <div class="linha-destino">
+          <input type="text" id="input-destino" placeholder="Ex.: Ouro Preto - MG">
+          <button type="button" id="btn-salvar-destino" class="btn-secundario">Definir</button>
+        </div>
+        <span id="destino-ativo" class="destino-tag">Nenhum destino definido</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container principal">
+    <section class="resumo-grid" aria-label="Resumo da viagem">
+      <article class="card-resumo">
+        <span class="resumo-label">Total de Itens</span>
+        <strong id="total-itens" class="resumo-valor">0</strong>
+      </article>
+      <article class="card-resumo">
+        <span class="resumo-label">Concluídos</span>
+        <strong id="total-concluidos" class="resumo-valor">0</strong>
+      </article>
+      <article class="card-resumo">
+        <span class="resumo-label">Pendentes</span>
+        <strong id="total-pendentes" class="resumo-valor">0</strong>
+      </article>
+      <article class="card-resumo destaque-orcamento">
+        <span class="resumo-label">Orçamento Estimado</span>
+        <strong id="total-orcamento" class="resumo-valor">R$ 0,00</strong>
+      </article>
+    </section>
+
+    <section class="card progresso-box">
+      <div class="progresso-topo">
+        <span>Progresso do Planejamento</span>
+        <strong id="percentual-progresso">0%</strong>
+      </div>
+      <div class="barra-fundo">
+        <div id="barra-preenchimento" class="barra-preenchimento"></div>
+      </div>
+    </section>
+
+    <section class="conteudo-grid">
+      <div class="card">
+        <h2>Novo Item da Viagem</h2>
+        <p class="subtitulo-card">Adicione passeios, itens da mala, documentos ou gastos.</p>
+
+        <form id="form-viagem" novalidate>
+          <div class="campo">
+            <label for="titulo">Atividade ou item *</label>
+            <input type="text" id="titulo" placeholder="Ex.: Passeio de trem / Protetor solar">
+          </div>
+
+          <div class="linha-dupla">
+            <div class="campo">
+              <label for="categoria">Categoria *</label>
+              <select id="categoria">
+                <option value="">Selecione...</option>
+                <option value="Roteiro">Roteiro / Passeio</option>
+                <option value="Mala">Mala / Bagagem</option>
+                <option value="Documentos">Documentos</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Hospedagem">Hospedagem</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="data-item">Data prevista</label>
+              <input type="date" id="data-item">
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="custo">Custo estimado (R$)</label>
+            <input type="number" id="custo" min="0" step="0.01" placeholder="0,00 (opcional)">
+          </div>
+
+          <div class="acoes-form">
+            <button type="submit" class="btn-primario">Adicionar ao Plano</button>
+            <button type="button" id="btn-limpar-form" class="btn-fantasma">Limpar</button>
+          </div>
+        </form>
+
+        <div id="mensagem-feedback" class="mensagem" role="status" aria-live="polite">
+          Preencha os campos acima para começar a montar sua viagem.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="lista-cabecalho">
+          <div>
+            <h2>Seu Roteiro &amp; Checklist</h2>
+            <p class="subtitulo-card">Marque o que já está pronto ou filtre por status.</p>
+          </div>
+          <button type="button" id="btn-limpar-concluidos" class="btn-perigo-suave">
+            Remover concluídos
+          </button>
+        </div>
+
+        <div class="filtros" role="group" aria-label="Filtrar itens">
+          <button type="button" class="btn-filtro ativo" data-filtro="todos">Todos</button>
+          <button type="button" class="btn-filtro" data-filtro="pendentes">Pendentes</button>
+          <button type="button" class="btn-filtro" data-filtro="concluidos">Concluídos</button>
+        </div>
+
+        <ul id="lista-itens" class="lista-itens"></ul>
+
+        <div id="estado-vazio" class="estado-vazio">
+          Nenhum item encontrado para este filtro. Adicione algo no formulário ao lado!
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>RotaLeve</p>
+    </div>
+  </footer>
+
+  <script src="rotaleve.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+    "name": "RotaLeve — Planejador de Viagens",
+    "short_name": "RotaLeve",
+    "description": "Planejador de viagens responsivo para organizar destino, roteiro, mala e orçamento",
+    "start_url": "./rotaleve.html",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#071936",
+    "theme_color": "#2563eb",
+    "icons": [
+        {
+            "src": "icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
